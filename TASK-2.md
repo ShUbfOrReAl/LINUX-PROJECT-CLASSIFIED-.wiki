@@ -15,3 +15,75 @@
 | 12 | **System Resource Usage** | CPU (%), RAM (MB), Disk (%) | **CPU:** < 70%, **RAM:** < 80%, **Disk:** < 85% | Linux tools (`top`, `htop`, `free -m`, `df -h`, `ps`) via shell scripts / `cron` |
 
 ## 2.
+
+| Parameter | Expected Safe Operating Range | Source / Simulation Method |
+| --- | --- | --- |
+| **Cell Voltage ($V_{cell}$)**
+
+ | • **NMC / LCO Li-ion:** 3.0 V – 4.2 V (Nominal: 3.7 V)
+
+<br>
+
+<br>• **LiFePO4 (LFP):** 2.5 V – 3.65 V (Nominal: 3.2 V)
+
+ | • **Public Datasets:** NASA PCoE or CALCE battery datasets
+
+<br>
+
+<br>• **Simulation:** Python (`numpy` / `random`) generating discharge/charge curves with slight cell-to-cell noise in CSV format
+
+ |
+| **Pack Current ($I_{pack}$)**
+
+ | • **Charging:** +0.5 A to +10 A (positive)
+
+<br>
+
+<br>• **Discharging:** -0.5 A to -20 A (negative)
+
+<br>
+
+<br>*(Depends on pack Ah rating)*
+
+ | • **Public Datasets:** Recorded load/charge current profiles (NASA/CALCE)
+
+<br>
+
+<br>• **Simulation:** Python script generating constant-current (CC) steps or dynamic load profiles with occasional current spikes
+
+ |
+| **Temperature ($T$)**
+
+ | • **Optimal:** 15 °C – 35 °C
+
+<br>
+
+<br>• **Charging Limit:** 0 °C – 45 °C
+
+<br>
+
+<br>• **Discharging Limit:** -20 °C – 60 °C
+
+ | • **Public Datasets:** Cell thermocouple logs from NASA/CALCE datasets
+
+<br>
+
+<br>• **Simulation:** Python thermal model (ambient temp + $I^2R$ heating rise) with injected thermal fault spikes (>50 °C)
+
+ |
+| **Timestamps ($t$)**
+
+ | Sequential intervals: 1 sec to 60 sec sampling rate (e.g., `2026-11-22 10:00:00`)
+
+ | • **Simulation:** Generated via Python `datetime` or `pandas.date_range()` to create uniform time-series logs
+
+ |
+| **State of Charge (SoC)**
+
+ | 0% – 100%<br>
+
+<br>*(Recommended operating window: 20% – 80% for longevity)*
+
+ | • **Calculated in Python:** Coulomb Counting ($SoC(t) = SoC_0 + \frac{1}{C_{nom}} \int I dt$) combined with Voltage-to-SoC lookup tables
+
+ |
