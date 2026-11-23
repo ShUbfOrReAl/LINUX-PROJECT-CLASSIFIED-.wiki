@@ -14,7 +14,7 @@
 | 11 | **Charge / Discharge C-Rate** | C | **Charge:** 0.2C – 1.0C<br>**Discharge:** 0.5C – 2.0C<br>**Fault:** > 2.0C – 3.0C | Calculated in Python: $|I_{\text{pack}}| / C_{\text{Ah}}$ |
 | 12 | **System Resource Usage** | CPU (%), RAM (MB), Disk (%) | **CPU:** < 70%, **RAM:** < 80%, **Disk:** < 85% | Linux tools (`top`, `htop`, `free -m`, `df -h`, `ps`) via shell scripts / `cron` |
 
-## 2.
+## 2.Operating range and Source / Simulation Method
 
 | # | Parameter | Expected Safe Operating Range | Source / Simulation Method |
 | :--- | :--- | :--- | :--- |
